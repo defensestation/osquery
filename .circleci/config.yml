@@ -1,28 +1,28 @@
 version: 2.1
-  
-  jobs:
-    lint:
-      docker:
-        - image: cimg/go:1.26
-      steps:
-        - checkout
-        - run:
-            name: Install golangci-lint
-            command: curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.6.0
-        - run:
-            name: Run linter
-            command: golangci-lint run ./...
-    test:
-      docker:
-        - image: cimg/go:1.26
-      steps:
-        - checkout
-        - run:
-            name: Run tests
-            command: go test -v -race ./...
-  
-  workflows:
-    build:
-      jobs:
-        - lint
-        - test
+
+jobs:
+  lint:
+    docker:
+      - image: cimg/go:1.26
+    steps:
+      - checkout
+      - run:
+          name: Install golangci-lint
+          command: curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.6.0
+      - run:
+          name: Run linter
+          command: golangci-lint run ./...
+  test:
+    docker:
+      - image: cimg/go:1.26
+    steps:
+      - checkout
+      - run:
+          name: Run tests
+          command: go test -v -race ./...
+
+workflows:
+  build:
+    jobs:
+      - lint
+      - test

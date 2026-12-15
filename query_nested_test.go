@@ -57,5 +57,22 @@ func TestNestedQuery(t *testing.T) {
 				},
 			},
 		},
+		{
+			"nested query with name",
+			Nested("comments", Term("user", "kimchy")).Name("nested_comments"),
+			map[string]any{
+				"nested": map[string]any{
+					"path":  "comments",
+					"_name": "nested_comments",
+					"query": map[string]any{
+						"term": map[string]any{
+							"user": map[string]any{
+								"value": "kimchy",
+							},
+						},
+					},
+				},
+			},
+		},
 	})
 }

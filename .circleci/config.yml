@@ -1,37 +1,27 @@
-# This circleci config file will run tests 
 version: 2.1
 
-# jobs
 jobs:
-  #Run Linter  
   lint:
     docker:
-      - image: cimg/go:1.22.1
+      - image: cimg/go:1.26
     steps:
-      - checkout # check out source code to working directory
-
-      #Run Test
-      - run: 
-          name: "Run Linter"
-          command: |
-            golangci-lint run  ./...
-  #Run Test  
+      - checkout
+      - run:
+          name: Install golangci-lint
+          command: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.0
+      - run:
+          name: Run linter
+          command: golangci-lint run ./...
   test:
     docker:
-      - image: cimg/go:1.22.1
+      - image: cimg/go:1.26
     steps:
-      - checkout # check out source code to working directory
+      - checkout
+      - run:
+          name: Run tests
+          command: go test -v -race ./...
 
-      #Run Test
-      - run: 
-          name: "Run Test"
-          command: |
-            go test -v -race ./...
-  
-# work flows
 workflows:
-  version: 2
-  # build binary
   build:
     jobs:
       - lint

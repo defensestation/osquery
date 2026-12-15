@@ -169,6 +169,7 @@ The following queries are currently supported:
 | `"boosting"`            | `Boosting()`          |
 | `"constant_score"`      | `ConstantScore()`     |
 | `"dis_max"`             | `DisMax()`            |
+| `"function_score"`      | `FunctionScore()`     |
 
 ### Supported Aggregations
 
@@ -188,6 +189,8 @@ The following aggregations are currently supported:
 | `"string_stats"`        | `StringStats()`       |
 | `"top_hits"`            | `TopHits()`           |
 | `"terms"`               | `TermsAgg()`          |
+| `"histogram"`           | `HistogramAgg()`      |
+| `"reverse_nested"`      | `ReverseNestedAgg()`  |
 
 ### Supported Top Level Options
 
@@ -201,6 +204,7 @@ The following top level options are currently supported:
 | `"postFilter"`          | `PostFilter()`                         |
 | `"query"`               | `Query()`                              |
 | `"aggs"`                | `Aggs()`                               |
+| `"collapse"`            | `Collapse()`                           |
 | `"size"`                | `Size()`                               |
 | `"sort"`                | `Sort()`                               |
 | `"source"`              | `SourceIncludes(), SourceExcludes()`   |

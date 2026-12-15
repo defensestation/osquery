@@ -141,6 +141,16 @@ func TestTermLevel(t *testing.T) {
 			},
 		},
 		{
+			"terms with name",
+			Terms("user", "bla").Name("by_user"),
+			map[string]interface{}{
+				"terms": map[string]interface{}{
+					"user":  []string{"bla"},
+					"_name": "by_user",
+				},
+			},
+		},
+		{
 			"terms_set",
 			TermsSet("programming_languages", "go", "rust", "COBOL").MinimumShouldMatchField("required_matches"),
 			map[string]interface{}{

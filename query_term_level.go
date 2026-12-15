@@ -448,6 +448,7 @@ type TermsQuery struct {
 	field  string
 	values []any
 	boost  float32
+	name   string
 }
 
 // Terms creates a new query of type "terms" on the provided field, and
@@ -465,6 +466,12 @@ func (q *TermsQuery) Values(values ...any) *TermsQuery {
 	return q
 }
 
+// Name sets the name of the query, returned in matched_queries.
+func (q *TermsQuery) Name(name string) *TermsQuery {
+	q.name = name
+	return q
+}
+
 // Boost sets the boost value of the query.
 func (q *TermsQuery) Boost(b float32) *TermsQuery {
 	q.boost = b
@@ -477,6 +484,9 @@ func (q TermsQuery) Map() map[string]any {
 	innerMap := map[string]any{q.field: q.values}
 	if q.boost > 0 {
 		innerMap["boost"] = q.boost
+	}
+	if q.name != "" {
+		innerMap["_name"] = q.name
 	}
 
 	return map[string]any{"terms": innerMap}

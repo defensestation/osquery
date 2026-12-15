@@ -28,6 +28,7 @@ const (
 type NestedQuery struct {
 	path      string
 	query     Mappable
+	name      string
 	scoreMode string
 	innerHits map[string]any
 }
@@ -46,6 +47,12 @@ func (q *NestedQuery) ScoreMode(mode ScoreModeType) *NestedQuery {
 	return q
 }
 
+// Name sets the name of the query, returned in matched_queries.
+func (q *NestedQuery) Name(name string) *NestedQuery {
+	q.name = name
+	return q
+}
+
 // InnerHits sets the inner_hits field of the query.
 func (q *NestedQuery) InnerHits(innerHits map[string]any) *NestedQuery {
 	q.innerHits = innerHits
@@ -58,8 +65,9 @@ func (q *NestedQuery) Map() map[string]any {
 		"nested": structs.Map(struct {
 			Path      string         `structs:"path"`
 			Query     map[string]any `structs:"query"`
+			Name      string         `structs:"_name,omitempty"`
 			ScoreMode string         `structs:"score_mode,omitempty"`
 			InnerHits map[string]any `structs:"inner_hits,omitempty"`
-		}{q.path, q.query.Map(), q.scoreMode, q.innerHits}),
+		}{q.path, q.query.Map(), q.name, q.scoreMode, q.innerHits}),
 	}
 }
